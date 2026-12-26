@@ -15,15 +15,16 @@ class Food(models.Model):
             ('Beverages','Beverages'),
         ]
     )
-    description=models.CharField(max_length=200)
+    description = models.TextField()
     food_type=models.CharField(
         max_length=10,
         choices=[
-            ('Veg','Veg'),
-            ('Non-Veg','Non-veg')
+            ('veg','Veg'),
+            ('non-veg','Non-Veg'),
         ]
     )
     price=models.DecimalField(max_digits=10,decimal_places=2,validators=[MinValueValidator(0.01)])
     avilability=models.BooleanField(default=True)
+    
     def __str__(self):
         return self.name

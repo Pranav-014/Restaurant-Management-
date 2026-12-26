@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Details</title>
+</head>
+<body>
+
+    <h1>Food Details</h1>
+
+    <h2>{{ food.name }}</h2>
+
+    <p>Category: {{ food.category }}</p>
+
+    <p>Description: {{ food.description }}</p>
+
+    <p>Price: ₹{{ food.price }}</p>
+
+    <p>Food Type: {{ food.food_type }}</p>
+
+    <p>
+        Availability:
+        {% if food.availability %}
+            Available
+        {% else %}
+            Not Available
+        {% endif %}
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">
+            {% if food.availability %}
+                Mark Unavailable
+            {% else %}
+                Mark Available
+            {% endif %}
+        </button>
+    </form>
+
+    <a href="{% url 'food_update' food.pk %}">
+        Edit Food
+    </a>
+    <br>
+    <a href="{% url 'food_delete' food.pk %}">
+        Delete Food
+    </a>
+
+    <a href="{% url 'food_list' %}">Back to Food List</a>
+
+</body>
+</html>

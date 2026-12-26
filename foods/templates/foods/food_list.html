@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant Management System</title>
+</head>
+<body>
+
+    <h1>Restaurant Management System</h1>
+    <h2>Available Foods</h2>
+
+
+    <form method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search food..."
+        value="{{ search|default:'' }}"
+    >
+
+    <select name="category">
+        <option value="">All Categories</option>
+
+        <option value="Starter" {% if category == 'Starter' %}selected{% endif %}>Starter</option>
+
+        <option value="Main" {% if category == 'Main' %}selected{% endif %}>Main</option>
+
+        <option value="Course" {% if category == 'Course' %}selected{% endif %}>Course</option>
+
+        <option value="Dessert" {% if category == 'Dessert' %}selected{% endif %}>Dessert</option>
+
+        <option value="Beverages" {% if category == 'Beverages' %}selected{% endif %}>Beverages</option>
+    </select>
+
+    <button type="submit">Search</button>
+
+</form>
+
+    {% for food in foods %}
+        <h3>
+            <a href="{% url 'food_detail' food.pk %}">
+                {{ food.name }}
+            </a>
+        </h3>
+        <p>category: {{ food.category }}</p>
+        <p>description: {{ food.description }}</p>
+        <p>Price: ₹{{ food.price }}</p>
+        <p>FoodType: {{ food.food_type }}</p>
+        
+        <hr>
+    {% empty %}
+
+        <p>No foods available.</p>
+    {% endfor %}
+</body>
+</html>
